@@ -1,0 +1,22 @@
+package ExceptionHandlingandMultireading;
+
+import java.io.*;
+
+public class Main {
+
+    // Method using throws keyword
+    static void readFile() throws IOException {
+        FileReader file = new FileReader("test.txt");
+        BufferedReader br = new BufferedReader(file);
+        System.out.println(br.readLine());
+        br.close();
+    }
+
+    public static void main(String[] args) {
+        try {
+            readFile();
+        } catch (IOException e) {
+            System.out.println("Exception handled: File not found.");
+        }
+    }
+}
